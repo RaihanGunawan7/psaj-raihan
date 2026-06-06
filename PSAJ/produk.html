@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMK Marhas - Produk Siswa</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  
+  <style>
+    body {
+      padding-top: 100px;
+      background-color: #f8f9fa;
+    }
+    
+    .filter-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #dee2e6;
+      padding-bottom: 15px;
+      margin-bottom: 30px;
+    }
+
+    .btn-filter-toggle {
+      background: none;
+      border: 1px solid #dee2e6;
+      padding: 8px 16px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #1e293b;
+      background-color: #fff;
+      border-radius: 4px;
+      transition: all 0.2s;
+    }
+    .btn-filter-toggle:hover {
+      background-color: #f1f3f5;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: nowrap;
+    }
+    .filter-group .nav-item {
+      margin: 0;
+    }
+    .filter-group .nav-link {
+      color: #495057;
+      background-color: #fff;
+      border: 1px solid #dee2e6;
+      padding: 8px 16px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      border-radius: 0;
+      transition: all 0.2s ease;
+    }
+    .filter-group .nav-link:hover {
+      background-color: #f1f3f5;
+    }
+    .filter-group .nav-link.active {
+      background-color: #0d6efd !important;
+      color: #fff !important;
+      border-color: #0d6efd !important;
+    }
+    
+    .filter-group .nav-item:first-child .nav-link {
+      border-top-left-radius: 4px;
+      border-bottom-left-radius: 4px;
+    }
+    .filter-group .nav-item:last-child .nav-link {
+      border-top-right-radius: 4px;
+      border-bottom-right-radius: 4px;
+    }
+    .filter-group .nav-item:not(:first-child) .nav-link {
+      margin-left: -1px;
+    }
+
+    .view-switcher {
+      display: flex;
+      gap: 5px;
+      margin-left: 15px;
+      border-left: 1px solid #dee2e6;
+      padding-left: 15px;
+    }
+    .view-btn {
+      background: none;
+      border: 1px solid transparent;
+      font-size: 1.3rem;
+      color: #6c757d;
+      padding: 2px 6px;
+      border-radius: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    .view-btn:hover, .view-btn.active {
+      color: #333;
+      background-color: #e9ecef;
+    }
+    
+    .product-card {
+      border: 1px solid #e2e8f0 !important;
+      border-radius: 4px !important;
+      background: #fff;
+      height: 100%;
+      overflow: hidden;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.02) !important;
+      position: relative;
+    }
+    
+    .product-img-container {
+      width: 100%;
+      position: relative !important;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background-color: #eceff1;
+      display: block;
+    }
+    .product-img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .title-badge-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+      height: 4.2em; 
+    }
+
+    .badge-status {
+      background-color: #e0f2fe;
+      color: #0369a1;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .product-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #1e293b;
+      line-height: 1.4;
+      margin-bottom: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    
+    .product-author {
+      font-size: 0.8rem;
+      color: #64748b;
+      margin-bottom: 4px;
+    }
+    .rating-stars {
+      color: #ffcbd1;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+    .rating-stars .star-active {
+      color: #ffbe00;
+    }
+    .likes-count {
+      font-size: 0.8rem;
+      color: #475569;
+      font-weight: 500;
+    }
+
+    .btn-preview {
+      background-color: #000000;
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 16px;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: background-color 0.2s;
+    }
+    .btn-preview:hover {
+      background-color: #212529;
+      color: #fff;
+    }
+
+    .list-view .product-item {
+      width: 100% !important;
+    }
+    .list-view .product-card {
+      flex-direction: row !important;
+    }
+    .list-view .product-img-container {
+      width: 260px;
+      aspect-ratio: auto;
+      height: auto;
+      flex-shrink: 0;
+    }
+    .list-view .card-body-wrapper {
+      flex-direction: row !important;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+    .list-view .title-badge-wrapper {
+      height: auto;
+      align-items: center;
+    }
+    .list-view .action-container {
+      flex-direction: column !important;
+      align-items: flex-end !important;
+      justify-content: center !important;
+      gap: 10px;
+    }
+
+    @media (max-width: 767.98px) {
+      .filter-toolbar {
+        flex-direction: column;
+        align-items: start;
+        gap: 15px;
+      }
+      .list-view .product-card {
+        flex-direction: column !important;
+      }
+      .list-view .product-img-container {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+      }
+      .list-view .card-body-wrapper {
+        flex-direction: column !important;
+        align-items: stretch !important;
+      }
+      .list-view .action-container {
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        margin-top: 15px;
+      }
+    }
+    
+    .hov-link {
+      transition: color 0.2s ease-in-out;
+    }
+    .hov-link:hover {
+      color: #ffffff !important;
+    }
+
+    .breakout-footer {
+      width: 100vw;
+      position: relative;
+      background: linear-gradient(to bottom, #1f7bd1,#294f75);
+      left: 50%;
+      right: 50%;
+      margin-left: -50vw;
+      margin-right: -50vw;
+      margin-top: auto;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #6c757d;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: color 0.2s, transform 0.2s;
+    }
+    .btn-back:hover {
+      color: #0d6efd;
+      transform: translateX(-3px);
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#beranda">
+        <img src="marhas logo.jpg" alt="logo" width="40" class="me-2">
+        <strong class="text-dark">SMK MARHAS</strong>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarMenu">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#tentang">Tentang</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#program">Program</a></li>
+          <li class="nav-item"><a class="nav-link" href="#Kontak">Kontak</a></li>
+        </ul>
+        <a href="daftar.html" class="btn btn-warning ms-lg-3 px-4 fw-bold rounded-3">Daftar</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-5">
+    
+    <div class="mb-4">
+      <a href="index.html" class="btn-back">
+        <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+      </a>
+    </div>
+    
+    <div class="filter-toolbar">
+      <div class="d-flex align-items-center">
+        <button class="btn-filter-toggle" id="btn-toggle-filter">
+          <i class="bi bi-sliders"></i> Filter
+        </button>
+      </div>
+      
+      <div class="d-flex align-items-center" id="filter-menu-wrapper">
+        <ul class="nav nav-pills filter-group" id="productTab" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="new-item-tab" data-bs-toggle="tab" data-bs-target="#new-item" type="button" role="tab">New Item</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="best-rated-tab" data-bs-toggle="tab" data-bs-target="#best-rated" type="button" role="tab">Best Rated</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="best-seller-tab" data-bs-toggle="tab" data-bs-target="#best-seller" type="button" role="tab">Best Selling</button>
+          </li>
+        </ul>
+        
+        <div class="view-switcher">
+          <button class="view-btn" id="btn-list-view" title="Tampilan List (Panjang)">
+            <i class="bi bi-list-task"></i>
+          </button>
+          <button class="view-btn active" id="btn-grid-view" title="Tampilan Kotak (Grid)">
+            <i class="bi bi-grid-3x3-gap-fill"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="productTabContentS1">
+      
+      <div class="tab-pane fade show active" id="new-item" role="tabpanel">
+        <div class="row g-4 product-container">
+          
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3 product-item">
+            <div class="product-card d-flex flex-column">
+              <div class="product-img-container">
+                <img src="Mau Kemana Nih.png" class="img-fluid" alt="Aplikasi Memesan Tiket Pesawat dan Check in Hotel">
+              </div>
+              <div class="card-body-wrapper p-3 d-flex flex-column flex-grow-1 justify-content-between">
+                <div>
+                  <div class="title-badge-wrapper">
+                    <h5 class="product-title">Aplikasi Memesan Tiket Pesawat dan Check in Hotel</h5>
+                    <span class="badge-status">Gratis</span>
+                  </div>
+                  <p class="product-author">By Pelajar</p>
+                  <div class="rating-stars">
+                    <i class="fa-solid fa-star star-active"></i><i class="fa-solid fa-star star-active"></i><i class="fa-solid fa-star star-active"></i><i class="fa-solid fa-star star-active"></i><i class="fa-regular fa-star"></i>
+                  </div>
+                </div>
+                <div class="action-container d-flex justify-content-between align-items-center w-100">
+                  <span class="likes-count">512 Suka</span>
+                  <a href="preview.html" class="btn-preview">Preview</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3 product-item">
+            <div class="product-card d-flex flex-column">
+              <div class="product-img-container">
+                <img src="bukukita.jpg" class="img-fluid" alt="Aplikasi Perputakaan Semua Buku Yang Legal dan Berlisensi Resmi">
+              </div>
+              <div class="card-body-wrapper p-3 d-flex flex-column flex-grow-1 justify-content-between">
+                <div>
+                  <div class="title-badge-wrapper">
+                    <h5 class="product-title">Aplikasi Perputakaan Semua Buku Yang Legal dan Berlisensi Resmi</h5>
+                    <span class="badge-status">Gratis</span>
+                  </div>
+                  <p class="product-author">By Pelajar</p>
+                  <div class="rating-stars">
+                   <i class="fa-solid fa-star star-active"></i><i class="fa-solid fa-star star-active"></i><i class="fa-solid fa-star star-active"></i><i class="fa-solid fa-star star-active"></i><i class="fa-regular fa-star"></i>
+                  </div>
+                </div>
+                <div class="action-container d-flex justify-content-between align-items-center w-100">
+                  <span class="likes-count">477 Suka</span>
+                  <a href="preview2.html" class="btn-preview">Preview</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3 product-item">
+            <div class="product-card d-flex flex-column">
+              <div class="product-img-container">
+                <img src="Iphone.png" class="img-fluid" alt="Aplikasi Pembelajaran Membuat Tampilan Halaman Website Berbasis Figma">
+              </div>
+              <div class="card-body-wrapper p-3 d-flex flex-column flex-grow-1 justify-content-between">
+                <div>
+                  <div class="title-badge-wrapper">
+                    <h5 class="product-title">Aplikasi Pembelajaran Membuat Tampilan Halaman Website Berbasis Figma</h5>
+                    <span class="badge-status">Gratis</span>
+                  </div>
+                  <p class="product-author">By Pelajar</p>
+                  <div class="rating-stars">
+                    <i class="fa-solid fa-star star-active"></i><i class="fa-solid fa-star star-active"></i><i class="fa-solid fa-star star-active"></i><i class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i>
+                  </div>
+                </div>
+                <div class="action-container d-flex justify-content-between align-items-center w-100">
+                  <span class="likes-count">201 Suka</span>
+                  <a href="preview3.html" class="btn-preview">Preview</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3 product-item">
+            <div class="product-card d-flex flex-column">
+              <div class="product-img-container">
+                <img src="Hijau jau.png" class="img-fluid" alt="Aplikasi PPDB Untuk Mendaftar Ke SMA/SMK Yang di Tuju Oleh Calon Siswa/Siswi">
+              </div>
+              <div class="card-body-wrapper p-3 d-flex flex-column flex-grow-1 justify-content-between">
+                <div>
+                  <div class="title-badge-wrapper">
+                    <h5 class="product-title">Aplikasi PPDB Untuk Mendaftar Ke SMA/SMK Yang di Tuju Oleh Calon Siswa/Siswi</h5>
+                    <span class="badge-status">Gratis</span>
+                  </div>
+                  <p class="product-author">By Pelajar</p>
+                  <div class="rating-stars">
+                    <i class="fa-solid fa-star star-active"></i><i class="fa-solid fa-star star-active"></i><i class="fa-solid fa-star star-active"></i><i class="fa-solid fa-star star-active"></i><i class="fa-regular fa-star"></i>
+                  </div>
+                </div>
+                <div class="action-container d-flex justify-content-between align-items-center w-100">
+                  <span class="likes-count">218 Suka</span>
+                  <a href="preview4.html" class="btn-preview">Preview</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="tab-pane fade" id="best-rated" role="tabpanel">
+        <div class="row g-4 product-container">
+          
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3 product-item">
+            <div class="product-card d-flex flex-column">
+              <div class="product-img-container">
+                <img src="Iphone.png" class="img-fluid" alt="Aplikasi Pembelajaran Membuat Tampilan Halaman Website Berbasis Figma">
+              </div>
+              <div class="card-body-wrapper p-3 d-flex flex-column flex-grow-1 justify-content-between">
+                <div>
+                  <div class="title-badge-wrapper">
+                    <h5 class="product-title">Aplikasi Pembelajaran Membuat Tampilan Halaman Website Berbasis Figma</h5>
+                    <span class="badge-status">Gratis</span>
+                  </div>
+                  <p class="product-author">By Pelajar</p>
+                  <div class="rating-stars">
+                    <i class="fa-solid fa-star star-active"></i><i class="fa-solid fa-star star-active"></i><i class="fa-solid fa-star star-active"></i><i class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i>
+                  </div>
+                </div>
+                <div class="action-container d-flex justify-content-between align-items-center w-100">
+                  <span class="likes-count">201 Suka</span>
+                  <a href="preview3.html" class="btn-preview">Preview</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3 product-item">
+            <div class="product-card d-flex flex-column">
+              <div class="product-img-container">
+                <img src="Hijau jau.png" class="img-fluid" alt="Aplikasi PPDB Untuk Mendaftar Ke SMA/SMK Yang di Tuju Oleh Calon Siswa/Siswi">
+              </div>
+              <div class="card-body-wrapper p-3 d-flex flex-column flex-grow-1 justify-content-between">
+                <div>
+                  <div class="title-badge-wrapper">
+                    <h5 class="product-title">Aplikasi PPDB Untuk Mendaftar Ke SMA/SMK Yang di Tuju Oleh Calon Siswa/Siswi</h5>
+                    <span class="badge-status">Gratis</span>
+                  </div>
+                  <p class="product-author">By Pelajar</p>
+                  <div class="rating-stars">
+                    <i class="fa-solid fa-star star-active"></i><i class="fa-solid fa-star star-active"></i><i class="fa-solid fa-star star-active"></i><i class="fa-solid fa-star star-active"></i><i class="fa-regular fa-star"></i>
+                  </div>
+                </div>
+                <div class="action-container d-flex justify-content-between align-items-center w-100">
+                  <span class="likes-count">218 Suka</span>
+                  <a href="preview4.html" class="btn-preview">Preview</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="tab-pane fade" id="best-seller" role="tabpanel">
+        <div class="row g-4 product-container">
+          
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3 product-item">
+            <div class="product-card d-flex flex-column">
+              <div class="product-img-container">
+                <img src="Mau Kemana Nih.png" class="img-fluid" alt="Aplikasi Memesan Tiket Pesawat dan Check in Hotel">
+              </div>
+              <div class="card-body-wrapper p-3 d-flex flex-column flex-grow-1 justify-content-between">
+                <div>
+                  <div class="title-badge-wrapper">
+                    <h5 class="product-title">Aplikasi Memesan Tiket Pesawat dan Check in Hotel</h5>
+                    <span class="badge-status">Gratis</span>
+                  </div>
+                  <p class="product-author">By Pelajar</p>
+                  <div class="rating-stars">
+                   <i class="fa-solid fa-star star-active"></i><i class="fa-solid fa-star star-active"></i><i class="fa-solid fa-star star-active"></i><i class="fa-solid fa-star star-active"></i><i class="fa-regular fa-star"></i>
+                  </div>
+                </div>
+                <div class="action-container d-flex justify-content-between align-items-center w-100">
+                  <span class="likes-count">512 Suka</span>
+                  <a href="preview.html" class="btn-preview">Preview</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3 product-item">
+            <div class="product-card d-flex flex-column">
+              <div class="product-img-container">
+                <img src="bukukita.jpg" class="img-fluid" alt="Aplikasi Perputakaan Semua Buku Yang Legal dan Berlisensi Resmi">
+              </div>
+              <div class="card-body-wrapper p-3 d-flex flex-column flex-grow-1 justify-content-between">
+                <div>
+                  <div class="title-badge-wrapper">
+                    <h5 class="product-title">Aplikasi Perputakaan Semua Buku Yang Legal dan Berlisensi Resmi</h5>
+                    <span class="badge-status">Gratis</span>
+                  </div>
+                  <p class="product-author">By Pelajar</p>
+                  <div class="rating-stars">
+                    <i class="fa-solid fa-star star-active"></i><i class="fa-solid fa-star star-active"></i><i class="fa-solid fa-star star-active"></i><i class="fa-solid fa-star star-active"></i><i class="fa-regular fa-star"></i>
+                  </div>
+                </div>
+                <div class="action-container d-flex justify-content-between align-items-center w-100">
+                  <span class="likes-count">477 Suka</span>
+                  <a href="preview2.html" class="btn-preview">Preview</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer id="Kontak" class="text-white py-5 breakout-footer">
+    <div class="container">
+      <div class="row g-4 justify-content-between">
+
+        <div class="col-12 col-md-6 col-lg-3 text-center text-md-start">
+          <div class="d-flex align-items-center justify-content-center justify-content-md-start mb-3">
+            <img src="Marhas Footer.png" alt="Logo PPLG" class="img-fluid me-3" style="max-height: 70px; width: auto;">
+            <h1 class="fw-bold m-0" style="font-size: calc(1.8rem + 0.4vw);">PPLG</h1>
+          </div>
+          <p class="text-white-50 fw-semibold" style="font-size: 1.05rem; border-bottom: 2px solid rgba(255,255,255,0.3); padding-bottom: 8px; display: inline-block;">
+            Pengembangan Perangkat Lunak dan Gim
+          </p>
+        </div>
+
+        <div class="col-12 col-sm-6 col-md-6 col-lg-3">
+          <h5 class="fw-bold mb-4 text-center text-sm-start" style="font-size: 1.25rem;">Kontak</h5>
+          <ul class="list-unstyled">
+            <li class="d-flex align-items-start mb-3 justify-content-center justify-content-sm-start">
+              <div class="bg-white text-dark rounded-circle d-flex align-items-center justify-content-center me-3 flex-shrink-0" style="width: 35px; height: 35px;">
+                <i class="bi bi-telephone-fill"></i>
+              </div>
+              <span class="text-white-50 pt-1" style="font-size: 0.95rem;">+62 123456789101</span>
+            </li>
+            <li class="d-flex align-items-start mb-3 justify-content-center justify-content-sm-start">
+              <div class="bg-white text-dark rounded-circle d-flex align-items-center justify-content-center me-3 flex-shrink-0" style="width: 35px; height: 35px;">
+                <i class="bi bi-geo-alt-fill"></i>
+              </div>
+              <span class="text-white-50 pt-1" style="font-size: 0.95rem;">
+                Jl. Terusan Kopo No.332/299 <br>
+                Margahayu Sel <br>
+                Kec Margahayu <br>
+                Kabupaten Bandung <br>
+                Jawa Barat 40228 <br>
+              </span>
+            </li>
+            <li class="d-flex align-items-start mb-3 justify-content-center justify-content-sm-start">
+              <div class="bg-white text-dark rounded-circle d-flex align-items-center justify-content-center me-3 flex-shrink-0" style="width: 35px; height: 35px;">
+                <i class="bi bi-envelope-fill"></i>
+              </div>
+              <span class="text-white-50 pt-1" style="font-size: 0.95rem; word-break: break-all;">Hello@example.com</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="col-12 col-sm-6 col-md-6 col-lg-2 text-center text-sm-start">
+          <h5 class="fw-bold mb-4" style="font-size: 1.25rem;">Navigasi</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="#beranda" class="text-white-50 text-decoration-none hov-link" style="font-size: 0.95rem;">Beranda</a></li>
+            <li class="mb-2"><a href="#tentang" class="text-white-50 text-decoration-none hov-link" style="font-size: 0.95rem;">Profil</a></li>
+            <li class="mb-2"><a href="#program" class="text-white-50 text-decoration-none hov-link" style="font-size: 0.95rem;">Karya Siswa</a></li>
+            <li class="mb-2"><a href="#program" class="text-white-50 text-decoration-none hov-link" style="font-size: 0.95rem;">Testimoni</a></li>
+            <li class="mb-2"><a href="#Kontak" class="text-white-50 text-decoration-none hov-link" style="font-size: 0.95rem;">Kontak</a></li>
+          </ul>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-2 text-center text-md-start">
+          <h5 class="fw-bold mb-4" style="font-size: 1.25rem;">Ikuti Kami</h5>
+          <ul class="list-unstyled d-inline-block text-start m-0 p-0">
+            <li class="mb-3">
+              <a href="https://www.facebook.com/marhas.bisa.9" class="text-white-50 text-decoration-none d-flex align-items-center hov-link" style="font-size: 0.95rem;">
+                <div class="bg-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 35px; height: 35px;">
+                  <img src="Facebook.png" alt="Facebook" width="55px" height="25px">
+                </div>
+                Facebook
+              </a>
+            </li>
+            <li class="mb-3">
+              <a href="https://www.instagram.com/marhasupdate?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" class="text-white-50 text-decoration-none d-flex align-items-center hov-link" style="font-size: 0.95rem;">
+                <div class="bg-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 35px; height: 35px;">
+                  <img src="Instagram.png" alt="Instagram" width="30px" height="30px">
+                </div>
+                Instagram
+              </a>
+            </li>
+            <li class="mb-3">
+              <a href="https://www.tiktok.com/@marhasupdate?is_from_webapp=1&sender_device=pc" class="text-white-50 text-decoration-none d-flex align-items-center hov-link" style="font-size: 0.95rem;">
+                <div class="bg-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 35px; height: 35px;">
+                  <img src="TikTok.png" alt="TikTok" width="25" height="25">
+                </div>
+                TikTok
+              </a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const btnToggleFilter = document.getElementById('btn-toggle-filter');
+    const filterMenuWrapper = document.getElementById('filter-menu-wrapper');
+
+    btnToggleFilter.addEventListener('click', () => {
+      if (filterMenuWrapper.classList.contains('d-none')) {
+        filterMenuWrapper.classList.remove('d-none');
+      } else {
+        filterMenuWrapper.classList.add('d-none');
+      }
+    });
+
+    const btnListView = document.getElementById('btn-list-view');
+    const btnGridView = document.getElementById('btn-grid-view');
+    
+    btnListView.addEventListener('click', () => {
+      btnListView.classList.add('active');
+      btnGridView.classList.remove('active');
+      const productContainers = document.querySelectorAll('.product-container');
+      productContainers.forEach(container => {
+        container.classList.add('list-view');
+      });
+    });
+
+    btnGridView.addEventListener('click', () => {
+      btnGridView.classList.add('active');
+      btnListView.classList.remove('active');
+      const productContainers = document.querySelectorAll('.product-container');
+      productContainers.forEach(container => {
+        container.classList.remove('list-view');
+      });
+    });
+  </script>
+</body>
+</html>

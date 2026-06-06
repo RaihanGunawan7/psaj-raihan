@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <title>PSAJ - SMK MARHAS</title>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 70px;
+    }
+
+    .hero-bg {
+      height: 90vh;
+      background: #0741A2;
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: cover;
+    }
+
+    .rounded-circle {
+      transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+      will-change: transform, box-shadow;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .rounded-circle:hover {
+      transform: scale(1.3);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+    }
+
+    .banner-kiri {
+      position: relative;
+      background-color: #f1eff9;
+      background-image: url(Ungu-ungu.jpeg);
+      background-size: cover;
+      background-position: center;
+      min-height: 350px;
+      border-radius: 10px;
+      overflow: hidden;
+      height: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .banner-kiri {
+        min-height: 450px;
+      }
+    }
+
+    .banner-kiri::before {
+      content: '';
+      position: absolute;
+      top: -50px;
+      left: -50px;
+      width: 150px;
+      height: 150px;
+      border: 25px solid rgba(255, 255, 255, 0.6);
+      border-radius: 50%;
+    }
+
+    .konten-banner {
+      position: absolute;
+      bottom: 30px;
+      left: 20px;
+      right: 20px;
+      z-index: 2;
+    }
+
+    @media (min-width: 992px) {
+      .konten-banner {
+        bottom: 40px;
+        left: 30px;
+        right: 30px;
+      }
+    }
+
+    .btn-custom-outline {
+      color: #5b4798;
+      border: 2px solid #5b4798;
+      background-color: transparent;
+      font-weight: 600;
+      padding: 10px 25px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+
+    .btn-custom-outline:hover {
+      background-color: #5b4798;
+      color: #fff;
+    }
+
+    .card-produk {
+      border: none;
+      background: transparent;
+    }
+
+    .img-produk {
+      border-radius: 8px;
+      object-fit: cover;
+      height: 160px;
+      width: 100%;
+    }
+
+    .rating-stars {
+      color: #ffc107;
+    }
+
+    .hov-link {
+      transition: color 0.2s ease-in-out;
+    }
+
+    .hov-link:hover {
+      color: #ffffff !important;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .breakout-footer {
+      width: 100vw;
+      position: relative;
+      background: linear-gradient(to bottom, #1f7bd1, #294f75);
+      left: 50%;
+      right: 50%;
+      margin-left: -50vw;
+      margin-right: -50vw;
+      margin-top: auto;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#beranda">
+        <img src="marhas logo.jpg" alt="logo" width="40" class="me-2">
+        <strong class="text-dark">SMK MARHAS</strong>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarMenu">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="#beranda">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tentang">Tentang</a></li>
+          <li class="nav-item"><a class="nav-link" href="#program">Program</a></li>
+          <li class="nav-item"><a class="nav-link" href="#Kontak">Kontak</a></li>
+        </ul>
+        <a href="daftar.html" class="btn btn-warning ms-lg-3 px-4 fw-bold rounded-3">Daftar</a>
+      </div>
+    </div>
+  </nav>
+
+  <section id="beranda" class="hero-bg d-flex align-items-center min-vh-100 py-5">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-12 col-md-7 col-lg-6 text-white">
+          <h1 class="fs-1 fw-bold lh-base mb-3">
+            Program Keahlian PPLG <br>
+            SMK Marhas Margahayu
+          </h1>
+          <p class="fs-5 opacity-75 mb-4">
+            Membangun Masa Depan di Dunia Teknologi
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#program" class="btn btn-warning px-4 py-2 fw-bold rounded-3">Lihat Kurikulum</a>
+            <a href="daftar.html" class="btn btn-outline-light px-4 py-2 rounded-3">Daftar Sekarang</a>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-5 d-flex justify-content-center">
+          <img src="orang hero.jpeg" alt="" class="img-fluid" style="width: 70%;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="bg-light">
+    <div class="row text-center align-items-center mb-0 py-4">
+      <div class="col d-flex justify-content-center align-items-center gap-4 flex-wrap">
+        <img src="Telkom.png" alt="Telkom" class="img-fluid" style="max-width: 140px; height: auto;">
+        <img src="Axioo.png" alt="Axioo" class="img-fluid" style="max-width: 140px; height: auto;">
+      </div>
+    </div>
+  </div>
+
+  <div id="program" class="container my-5 text-center">
+    <h2 class="fw-bold mb-5">Karya Siswa</h2>
+
+    <div class="d-flex flex-wrap justify-content-center gap-3 gap-md-4 gap-lg-5">
+      <div class="d-flex flex-column align-items-center mb-2" style="flex: 0 0 calc(50% - 1rem); max-width: 120px;">
+        <div class="rounded-circle d-flex align-items-center justify-content-center shadow-sm mb-3 overflow-hidden" style="width: 100px; height: 100px; background-color: #ffe8cc; flex-shrink: 0;">
+          <img src="html foto.png" alt="HTML 5" style="width: 85px; height: 105px; object-fit: contain;">
+        </div>
+        <span class="fw-medium text-secondary small text-nowrap">HTML 5</span>
+      </div>
+
+      <div class="d-flex flex-column align-items-center mb-2" style="flex: 0 0 calc(50% - 1rem); max-width: 120px;">
+        <div class="rounded-circle d-flex align-items-center justify-content-center shadow-sm mb-3 overflow-hidden" style="width: 100px; height: 100px; background-color: #e5dbff; flex-shrink: 0;">
+          <img src="css foto.png" alt="CSS" style="width: 35px; height: 45px; object-fit: contain;">
+        </div>
+        <span class="fw-medium text-secondary small text-nowrap">CSS</span>
+      </div>
+
+      <div class="d-flex flex-column align-items-center mb-2" style="flex: 0 0 calc(50% - 1rem); max-width: 120px;">
+        <div class="rounded-circle d-flex align-items-center justify-content-center shadow-sm mb-3 overflow-hidden" style="width: 100px; height: 100px; background-color: #ffffff; flex-shrink: 0;">
+          <img src="JavaScript.png" alt="JavaScript" style="width: 55px; height: 55px; object-fit: contain;">
+        </div>
+        <span class="fw-medium text-secondary small text-nowrap">JavaScript</span>
+      </div>
+
+      <div class="d-flex flex-column align-items-center mb-2" style="flex: 0 0 calc(50% - 1rem); max-width: 120px;">
+        <div class="rounded-circle d-flex align-items-center justify-content-center shadow-sm mb-3 overflow-hidden" style="width: 100px; height: 100px; background-color: #a7f3d0; flex-shrink: 0;">
+          <img src="Figma.webp" alt="Figma" style="width: 65px; height: 75px; object-fit: contain;">
+        </div>
+        <span class="fw-medium text-secondary small text-nowrap">Figma</span>
+      </div>
+
+      <div class="d-flex flex-column align-items-center mb-2" style="flex: 0 0 calc(50% - 1rem); max-width: 120px;">
+        <div class="rounded-circle d-flex align-items-center justify-content-center shadow-sm mb-3 overflow-hidden" style="width: 100px; height: 100px; background-color: #ffecb3; flex-shrink: 0;">
+          <img src="Android.png" alt="Android" style="width: 55px; height: 55px; object-fit: contain;">
+        </div>
+        <span class="fw-medium text-secondary small text-nowrap">Android</span>
+      </div>
+
+      <div class="d-flex flex-column align-items-center mb-2" style="flex: 0 0 calc(50% - 1rem); max-width: 120px;">
+        <div class="rounded-circle d-flex align-items-center justify-content-center shadow-sm mb-3 overflow-hidden" style="width: 100px; height: 100px; background-color: #e1bffa; flex-shrink: 0;">
+          <img src="IoT foto.png" alt="IoT" style="width: 55px; height: 55px; object-fit: contain;">
+        </div>
+        <span class="fw-medium text-secondary small text-nowrap">IoT</span>
+      </div>
+
+      <div class="d-flex flex-column align-items-center mb-2" style="flex: 0 0 calc(50% - 1rem); max-width: 120px;">
+        <div class="rounded-circle d-flex align-items-center justify-content-center shadow-sm mb-3 overflow-hidden" style="width: 100px; height: 100px; background-color: #ffffff; flex-shrink: 0;">
+          <img src="Laravel.webp" alt="Laravel" style="width: 45px; height: 55px; object-fit: contain;">
+        </div>
+        <span class="fw-medium text-secondary small text-nowrap">Laravel</span>
+      </div>
+    </div>
+
+    <div class="container my-5">
+      <div class="row g-4">
+        <div class="col-12 col-md-5 col-lg-4">
+          <div class="banner-kiri">
+            <div class="konten-banner text-start">
+              <h2 class="fw-bold text-dark mb-2 mb-md-3" style="font-size: calc(1.5rem + 0.5vw);">Produk Unggulan</h2>
+              <p class="text-secondary mb-3 mb-md-4 small">Kami menyiapkan produk unggulan yang terbaik untuk anda</p>
+              <a href="produk.html" class="btn btn-custom-outline">View All Item</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-7 col-lg-8">
+          <div class="row row-cols-1 row-cols-sm-2 row-cols-md-1 row-cols-lg-2 g-4">
+            <div class="col">
+              <div class="card card-produk h-100">
+                <img src="Mau Kemana Nih.png" class="img-produk" alt="Produk 1">
+                <div class="card-body px-0 pt-3">
+                  <div class="d-flex justify-content-between align-items-start text-start">
+                    <h6 class="card-title fw-bold text-dark mb-1">Cara Membuat Desain UI Card Yang Ramah Pengguna</h6>
+                    <span class="text-muted small ms-2">Gratis</span>
+                  </div>
+                  <p class="text-muted small mb-1 text-start">By: PPLG</p>
+                  <div class="d-flex justify-content-between align-items-center mt-2">
+                    <div class="small text-start">
+                      <div class="rating-stars">
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star text-muted"></i>
+                      </div>
+                      <span class="text-muted d-block small">3 suka</span>
+                    </div>
+                    <button class="btn btn-dark btn-sm px-3 rounded-2">Preview</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="card card-produk h-100">
+                <img src="bukukita.jpg" class="img-produk" alt="Produk 2">
+                <div class="card-body px-0 pt-3">
+                  <div class="d-flex justify-content-between align-items-start text-start">
+                    <h6 class="card-title fw-bold text-dark mb-1">Panduan Utama Untuk Desain Kartu Untuk UI (dengan contoh)</h6>
+                    <span class="text-muted small ms-2">Gratis</span>
+                  </div>
+                  <p class="text-muted small mb-1 text-start">By: PPLG</p>
+                  <div class="d-flex justify-content-between align-items-center mt-2">
+                    <div class="small text-start">
+                      <div class="rating-stars">
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star text-muted"></i>
+                      </div>
+                      <span class="text-muted d-block small">3 suka</span>
+                    </div>
+                    <button class="btn btn-dark btn-sm px-3 rounded-2">Preview</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="card card-produk h-100">
+                <img src="Iphone.png" class="img-produk" alt="Produk 3">
+                <div class="card-body px-0 pt-3">
+                  <div class="d-flex justify-content-between align-items-start text-start">
+                    <h6 class="card-title fw-bold text-dark mb-1">Panduan Utama Untuk Desain Kartu Untuk UI (dengan contoh)</h6>
+                    <span class="text-muted small ms-2">Gratis</span>
+                  </div>
+                  <p class="text-muted small mb-1 text-start">By: PPLG</p>
+                  <div class="d-flex justify-content-between align-items-center mt-2">
+                    <div class="small text-start">
+                      <div class="rating-stars">
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star text-muted"></i>
+                      </div>
+                      <span class="text-muted d-block small">3 suka</span>
+                    </div>
+                    <button class="btn btn-dark btn-sm px-3 rounded-2">Preview</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="card card-produk h-100">
+                <img src="Hijau jau.png" class="img-produk" alt="Produk 4">
+                <div class="card-body px-0 pt-3">
+                  <div class="d-flex justify-content-between align-items-start text-start">
+                    <h6 class="card-title fw-bold text-dark mb-1">Sistem Informasi Permintaan Pembuatan Penawaran Berbasis Web</h6>
+                    <span class="text-muted small ms-2">Gratis</span>
+                  </div>
+                  <p class="text-muted small mb-1 text-start">By: PPLG</p>
+                  <div class="d-flex justify-content-between align-items-center mt-2">
+                    <div class="small text-start">
+                      <div class="rating-stars">
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star text-muted"></i>
+                      </div>
+                      <span class="text-muted d-block small">3 suka</span>
+                    </div>
+                    <button class="btn btn-dark btn-sm px-3 rounded-2">Preview</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tentang" class="container my-5">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6 mb-4">
+        <div class="row g-3">
+          <div class="col-6">
+            <img src="Lab UIUX.png" class="img-fluid rounded-2 shadow" alt="Lab UIUX" style="height: 300px; object-fit: cover; width: 100%;">
+          </div>
+          <div class="col-6">
+            <img src="Kantin.png" class="img-fluid rounded-2 shadow" alt="Kantin" style="height: 300px; object-fit: cover; width: 100%;">
+          </div>
+          <div class="col-6">
+            <img src="Ruang Teori A.png" class="img-fluid rounded-2 shadow" alt="Ruang Teori A" style="height: 300px; object-fit: cover; width: 100%;">
+          </div>
+          <div class="col-6">
+            <img src="Balkon.png" class="img-fluid rounded-2 shadow" alt="Balkon" style="height: 300px; object-fit: cover; width: 100%;">
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 text-center">
+        <h2 class="fw-bold text-dark mb-4" style="font-size: calc(1.6rem + 0.6vw);">
+          Pengembangan Perangkat Lunak dan Gim
+        </h2>
+        <p class="text-secondary lh-lg mx-auto" style="max-width: 540px; font-size: 1.05rem;">
+          Jurusan Teknik komputer dan Informatika membekali siswa/i dengan pengetahuan,
+          kemampuan dan keterampilan dalam dunia komputer dan informatika seperti:
+          merakit komputer dan mengoperasikan komputer, membuat program aplikasi dan
+          menguasai bahasa pemrograman, membuat website, membuat aplikasi mobile
+          android dan berwirausaha disemua bidang komputer.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container my-5 text-center">
+    <div class="row justify-content-center mb-4">
+      <div class="col-12 col-md-10 col-lg-8">
+        <h2 class="fw-bold text-dark mb-3" style="font-size: calc(1.8rem + 0.6vw);">
+          Lokasi Kami
+        </h2>
+        <p class="text-secondary lh-base mx-auto mb-4" style="max-width: 650px; font-size: 1.1rem;">
+          Jl. Terusan Kopo No.385/299, Margahayu Sel., Kec. Margahayu,<br>
+          Kabupaten Bandung, Jawa Barat 40226
+        </p>
+      </div>
+    </div>
+
+    <div class="row justify-content-center mb-5">
+      <div class="col-12 col-md-10 col-lg-8">
+        <div class="ratio ratio-21x9 shadow-sm rounded-3 overflow-hidden" style="min-height: 350px;">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.282681822713!2d107.5704834!3d-6.9759367!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68eed478753375%3A0x4c0d27e8b815d111!2sSMK%20Marhas%20Margahayu%20(SMK%20Pusat%20Keunggulan)!5e0!3m2!1sid!2sid!4v1779456975547!5m2!1sid!2sid" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer id="Kontak" class="text-white py-5 breakout-footer">
+    <div class="container">
+      <div class="row g-4 justify-content-between">
+
+        <div class="col-12 col-md-6 col-lg-3 text-center text-md-start">
+          <div class="d-flex align-items-center justify-content-center justify-content-md-start mb-3">
+            <img src="Marhas Footer.png" alt="Logo PPLG" class="img-fluid me-3" style="max-height: 70px; width: auto;">
+            <h1 class="fw-bold m-0" style="font-size: calc(1.8rem + 0.4vw);">PPLG</h1>
+          </div>
+          <p class="text-white-50 fw-semibold" style="font-size: 1.05rem; border-bottom: 2px solid rgba(255,255,255,0.3); padding-bottom: 8px; display: inline-block;">
+            Pengembangan Perangkat Lunak dan Gim
+          </p>
+        </div>
+
+        <div class="col-12 col-sm-6 col-md-6 col-lg-3">
+          <h5 class="fw-bold mb-4 text-center text-sm-start" style="font-size: 1.25rem;">Kontak</h5>
+          <ul class="list-unstyled">
+            <li class="d-flex align-items-start mb-3 justify-content-center justify-content-sm-start">
+              <div class="bg-white text-dark rounded-circle d-flex align-items-center justify-content-center me-3 flex-shrink-0" style="width: 35px; height: 35px;">
+                <img src="Telepon.png" alt="Telepon" width="30" height="30">
+              </div>
+              <span class="text-white-50 pt-1" style="font-size: 0.95rem;">+62 123456789101</span>
+            </li>
+            <li class="d-flex align-items-start mb-3 justify-content-center justify-content-sm-start">
+              <div class="bg-white text-dark rounded-circle d-flex align-items-center justify-content-center me-3 flex-shrink-0" style="width: 35px; height: 35px;">
+                <img src="Maps.png" alt="Maps" width="35" height="35">
+              </div>
+              <span class="text-white-50 pt-1" style="font-size: 0.95rem;">
+                Jl. Terusan Kopo No.332/299 <br>
+                Margahayu Sel <br>
+                Kec Margahayu <br>
+                Kabupaten Bandung <br>
+                Jawa Barat 40228 <br>
+              </span>
+            </li>
+            <li class="d-flex align-items-start mb-3 justify-content-center justify-content-sm-start">
+              <div class="bg-white text-dark rounded-circle d-flex align-items-center justify-content-center me-3 flex-shrink-0" style="width: 35px; height: 35px;">
+                <img src="Example.png" alt="Email" width="35" height="35">
+              </div>
+              <span class="text-white-50 pt-1" style="font-size: 0.95rem; word-break: break-all;">Hello@example.com</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="col-12 col-sm-6 col-md-6 col-lg-2 text-center text-sm-start">
+          <h5 class="fw-bold mb-4" style="font-size: 1.25rem;">Navigasi</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="#beranda" class="text-white-50 text-decoration-none hov-link" style="font-size: 0.95rem;">Beranda</a></li>
+            <li class="mb-2"><a href="#tentang" class="text-white-50 text-decoration-none hov-link" style="font-size: 0.95rem;">Profil</a></li>
+            <li class="mb-2"><a href="#program" class="text-white-50 text-decoration-none hov-link" style="font-size: 0.95rem;">Karya Siswa</a></li>
+            <li class="mb-2"><a href="#program" class="text-white-50 text-decoration-none hov-link" style="font-size: 0.95rem;">Testimoni</a></li>
+            <li class="mb-2"><a href="#Kontak" class="text-white-50 text-decoration-none hov-link" style="font-size: 0.95rem;">Kontak</a></li>
+          </ul>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-2 text-center text-md-start">
+          <h5 class="fw-bold mb-4" style="font-size: 1.25rem;">Ikuti Kami</h5>
+          <ul class="list-unstyled d-inline-block text-start m-0 p-0">
+            <li class="mb-3">
+              <a href="https://www.facebook.com/marhas.bisa.9" class="text-white-50 text-decoration-none d-flex align-items-center hov-link" style="font-size: 0.95rem;">
+                <div class="bg-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 35px; height: 35px;">
+                  <img src="Facebook.png" alt="Facebook" width="55" height="25">
+                </div>
+                Facebook
+              </a>
+            </li>
+            <li class="mb-3">
+              <a href="https://www.instagram.com/marhasupdate?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" class="text-white-50 text-decoration-none d-flex align-items-center hov-link" style="font-size: 0.95rem;">
+                <div class="bg-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 35px; height: 35px;">
+                  <img src="Instagram.png" alt="Instagram" width="30" height="30">
+                </div>
+                Instagram
+              </a>
+            </li>
+            <li class="mb-3">
+              <a href="https://www.tiktok.com/@marhasupdate?is_from_webapp=1&sender_device=pc" class="text-white-50 text-decoration-none d-flex align-items-center hov-link" style="font-size: 0.95rem;">
+                <div class="bg-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 35px; height: 35px;">
+                  <img src="TikTok.png" alt="TikTok" width="25" height="25">
+                </div>
+                TikTok
+              </a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

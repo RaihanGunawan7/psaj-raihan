@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMK Marhas - Program Preview</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <style>
+        body {
+            background-color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333333;
+            padding-top: 90px;
+        }
+
+        .navbar-brand img {
+            max-height: 40px;
+        }
+        .nav-link {
+            color: #555555 !important;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-link:hover, .nav-link:focus {
+            color: #000000 !important;
+        }
+
+        .custom-tabs-container {
+            position: relative;
+        }
+        .custom-tabs .nav-link-tab {
+            color: #222222;
+            font-weight: 700;
+            font-size: 1.15rem;
+            border: none;
+            background: none;
+            padding: 10px 0;
+            margin-right: 2rem;
+            position: relative;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .custom-tabs .nav-link-tab.active {
+            color: #0d6efd !important;
+        }
+        .custom-tabs .nav-link-tab.active::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 100%;
+            height: 3px;
+            background-color: #0d6efd;
+            border-radius: 2px;
+        }
+
+        .sidebar-card {
+            border: 1px solid #eef2f5;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            background-color: #fff;
+        }
+        .profile-img {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .text-justify {
+            text-align: justify;
+        }
+        .preview-box-img {
+            border-radius: 12px;
+            max-width: 100%;
+            height: auto;
+        }
+        .comment-item {
+            border: 1px solid #eef2f5;
+            border-radius: 12px;
+            background-color: #fff;
+        }
+
+        /* Gaya Tambahan untuk Tombol Kembali */
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #6c757d;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: color 0.2s, transform 0.2s;
+        }
+        .btn-back:hover {
+            color: #0d6efd;
+            transform: translateX(-3px);
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="#beranda">
+            <img src="marhas logo.jpg" alt="logo" width="40" class="me-2">
+            <strong class="text-dark">SMK MARHAS</strong>
+        </a>
+    
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+    
+        <div class="collapse navbar-collapse" id="navbarMenu">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-3">
+                <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#tentang">Tentang</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#program">Program</a></li>
+                <li class="nav-item"><a class="nav-link" href="#Kontak">Kontak</a></li>
+            </ul>
+            <a href="daftar.html" class="btn btn-warning ms-lg-3 px-4 fw-bold rounded-3">Daftar</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-5">
+    
+    <div class="mb-3">
+        <a href="produk.html" class="btn-back">
+            <i class="fa-solid fa-arrow-left"></i> Kembali
+        </a>
+    </div>
+    
+    <div class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-4 flex-wrap gap-3">
+        <div>
+            <h2 class="fw-bold m-0" id="page-title">Tips Hierarki Visual UI</h2>
+        </div>
+        <div class="d-flex align-items-center gap-2 fs-5">
+            <i class="fa-solid fa-share-nodes text-secondary cursor-pointer me-2"></i>
+            <div class="text-warning">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            
+            <div class="custom-tabs-container border-bottom mb-4">
+                <ul class="nav custom-tabs" id="productTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link-tab active" id="description-tab" data-bs-toggle="tab" data-bs-target="#description-pane" type="button" role="tab">Description</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link-tab" id="preview-tab" data-bs-toggle="tab" data-bs-target="#preview-pane" type="button" role="tab">Preview</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link-tab" id="comment-tab" data-bs-toggle="tab" data-bs-target="#comment-pane" type="button" role="tab">Comments</button>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="tab-content" id="productTabContent">
+                
+                <div class="tab-pane fade show active" id="description-pane" role="tabpanel">
+                    <div class="text-center mb-4 bg-light p-4 rounded-4" style="border: 1px solid #eef2f5;">
+                        <img src="bukukita.jpg" class="preview-box-img shadow-sm" alt="Hierarki Visual">
+                    </div>
+                    <div class="text-justify text-secondary lh-lg" style="font-size: 1.05rem;">
+                        <p>BukuKita Adalah Website Perpustakaan Digital Yang Dapat Mengakses Buku, Buku Yang Dapat Diakses Adalah Buku Berlisensi Resmi Yang Bisa disebut Legal dan Aman, Juga Dapat Diakses Gratis</p>
+                        <p>BukuKita Juga Dapat Mengakses Buku Dengan Berbagai Bahasa Seperti Bahasa Indonesia, English, Espana, Jepang, dll. Buku Yang Disediakan Berbagai Macam Dari Manca Negara Mulai Dari Komik Indonesia, Manga Jepang, Comics USA, Novel Dari Manca Negara, Ensiklopedia, dan Beberapa Buku Lainnya</p>
+                    </div>
+                </div>
+
+
+                <div class="tab-pane fade" id="comment-pane" role="tabpanel">
+                    
+                    <div class="d-flex flex-column gap-3">
+                        <div class="comment-item p-3 shadow-sm">
+                            <div class="d-flex gap-3 align-items-start">
+                                <img src="Kakashi.png" class="rounded-circle" style="width: 45px; height: 45px; object-fit: cover;" alt="Avatar">
+                                <div>
+                                    <h6 class="fw-bold m-0">Hatake Kakashi</h6>
+                                    <p class="text-secondary m-0 mt-1" style="font-size: 0.95rem;">Buku Yang Disediakan Begitu Banyak Sehingga Aku Dapat Membaca Banyak Buku Dalam 1 Hari Karna Selain Banyak Bukunya Juga Gratis Untuk Membacanya</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="comment-item p-3 shadow-sm">
+                            <div class="d-flex gap-3 align-items-start">
+                                <img src="Naruto.jpg" class="rounded-circle" style="width: 45px; height: 45px; object-fit: cover;" alt="Avatar">
+                                <div>
+                                    <h6 class="fw-bold m-0">Naruto Uzumaki</h6>
+                                    <p class="text-secondary m-0 mt-1" style="font-size: 0.95rem;">Bukunya Terlalu Banyak, Aku Kesulitan Untuk Memilihnya. Namun Aku Menyukainya😲</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="comment-item p-3 shadow-sm">
+                            <div class="d-flex gap-3 align-items-start">
+                                <img src="Shikamaru.jpeg" class="rounded-circle" style="width: 45px; height: 45px; object-fit: cover;" alt="Avatar">
+                                <div>
+                                    <h6 class="fw-bold m-0">Shikamaru Nara</h6>
+                                    <p class="text-secondary m-0 mt-1" style="font-size: 0.95rem;">Jarang-jarang Ada Website Perpustakaan Selengkap Ini Apalagi Bisa Diakses Dengan Gratis. Approved🤩</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="comment-item p-3 shadow-sm">
+                            <div class="d-flex gap-3 align-items-start">
+                                <img src="Sasuke.jpg" class="rounded-circle" style="width: 45px; height: 45px; object-fit: cover;" alt="Avatar">
+                                <div>
+                                    <h6 class="fw-bold m-0">Sasuke Uchiha</h6>
+                                    <p class="text-secondary m-0 mt-1" style="font-size: 0.95rem;">Aku Menyukainya👍</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="comment-item p-3 shadow-sm">
+                            <div class="d-flex gap-3 align-items-start">
+                                <img src="Sakura.jpg" class="rounded-circle" style="width: 45px; height: 45px; object-fit: cover;" alt="Avatar">
+                                <div>
+                                    <h6 class="fw-bold m-0">Sakura Haruno</h6>
+                                    <p class="text-secondary m-0 mt-1" style="font-size: 0.95rem;">Aku Juga Menyukainya👍😍</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            
+            <div class="sidebar-card p-4 mb-3">
+                <h5 class="fw-bold mb-1">Product</h5>
+                <p class="text-muted mb-4" style="font-size: 0.95rem;">Desain Visual</p>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-warning fw-bold text-dark w-100 py-2" style="background-color: #ffb400; border: none; border-radius: 6px;">View Demo</button>
+                    <button class="btn btn-primary fw-bold w-100 py-2" style="background-color: #0d6efd; border: none; border-radius: 6px;">Download</button>
+                </div>
+            </div>
+
+            <div class="sidebar-card p-4 mb-3">
+                <div class="d-flex align-items-center gap-3">
+                    <img src="Kazehaya Shouta.jpg" alt="" class="profile-img">
+                    <div>
+                        <h5 class="fw-bold m-0">Muhammad Raihan</h5>
+                        <p class="text-muted m-0 mt-1" style="font-size: 0.9rem;">Siswa SMK Marhas<br>Angkatan Sekarang</p>
+                    </div>
+                </div>
+                <a href="portofolio.html"class="btn btn-primary fw-bold w-100 mt-4 py-2" style="border-radius: 6px;">View Portofolio</a>
+            </div>
+
+            <div class="sidebar-card p-4">
+                <h5 class="fw-bold mb-3">Product Information</h5>
+                <div class="d-flex justify-content-between py-1 border-bottom-0" style="font-size: 0.95rem;">
+                    <span class="text-muted">Last Update</span>
+                    <span class="fw-semibold">-</span>
+                </div>
+                <div class="d-flex justify-content-between py-2 border-bottom-0" style="font-size: 0.95rem;">
+                    <span class="text-muted">Publised</span>
+                    <span class="fw-semibold">04 Mei 2026</span>
+                </div>
+                <div class="d-flex justify-content-between py-1" style="font-size: 0.95rem;">
+                    <span class="text-muted">Tag</span>
+                    <span class="text-primary fw-semibold">Laravel</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
